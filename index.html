@@ -50,7 +50,7 @@ const seedEvents=[
 {name:'Bitcoin MENA',date:'2027-12-09',end:'2027-12-10',region:'MENA',city:'Abu Dhabi, UAE',type:'Conference',priority:'B — Networking',status:'Discover',url:'https://mena.bitcoin.com/',notes:'Verify 2027 event dates and organizer details.'}
 ];
 let data=load();
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.events))return d}catch(e){}return{events:seedEvents.map((e,i)=>({...e,id:'seed-'+i,verified:false,travel:{}})),leads:[],tasks:[]}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.events)){const cfc=d.events.find(e=>e.name==='CfC St. Moritz');if(cfc){Object.assign(cfc,{url:'https://cfc-stmoritz.com/apply?step=4&s=hgeste2nkyi9x9ua',status:'Registered',paid:true,amount:'13512.50',currency:'CHF',notes:(cfc.notes||'')+' Registration confirmed by user. Paid registration cost recorded as CHF 13,512.50.'});}return d}}catch(e){}const events=seedEvents.map((e,i)=>({...e,id:'seed-'+i,verified:false,travel:{}}));const cfc=events.find(e=>e.name==='CfC St. Moritz');if(cfc)Object.assign(cfc,{url:'https://cfc-stmoritz.com/apply?step=4&s=hgeste2nkyi9x9ua',status:'Registered',paid:true,amount:'13512.50',currency:'CHF',notes:(cfc.notes||'')+' Registration confirmed by user. Paid registration cost recorded as CHF 13,512.50.'});return{events,leads:[],tasks:[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'TBD';
